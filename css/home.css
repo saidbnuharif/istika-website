@@ -1,0 +1,881 @@
+
+.partners-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: 110px var(--side) 90px;
+
+  background: #f3f0e7;
+
+  color: var(--green);
+}
+
+
+/* =========================================================
+   LARGE BACKGROUND WORD
+========================================================= */
+
+.partners-bg-word {
+  position: absolute;
+
+  top: 70px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: clamp(160px, 24vw, 400px);
+
+  line-height: 0.8;
+
+  font-weight: 700;
+
+  letter-spacing: -0.08em;
+
+  color: rgba(6, 76, 63, 0.025);
+
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   INNER
+========================================================= */
+
+.partners-inner {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.partners-label {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  text-align: center;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.28em;
+
+  color: var(--green);
+}
+
+
+.partners-leaf {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  color: var(--orange);
+
+  font-size: 21px;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.partners-heading {
+  max-width: 1050px;
+
+  margin: 0 auto 65px;
+
+  text-align: center;
+}
+
+
+.partners-heading h2 {
+  margin: 0;
+
+  font-size: clamp(48px, 6vw, 92px);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 500;
+}
+
+
+.partners-heading h2 em {
+  color: var(--orange);
+
+  font-style: normal;
+}
+
+
+.partners-heading p {
+  max-width: 720px;
+
+  margin: 30px auto 0;
+
+  font-size: 15px;
+
+  line-height: 1.75;
+
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   CLIENT GRID
+========================================================= */
+
+.partners-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  max-width: 1300px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   CLIENT CARD
+========================================================= */
+
+.partner-card {
+  position: relative;
+
+  min-height: 205px;
+
+  padding: 25px 24px 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    rgba(255, 255, 255, 0.58);
+
+  border:
+    1px solid rgba(6, 76, 63, 0.12);
+
+  text-align: center;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+.partner-card:hover {
+  transform: translateY(-7px);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 20px 45px rgba(6, 76, 63, 0.08);
+}
+
+
+/* =========================================================
+   CARD NUMBER
+========================================================= */
+
+.partner-number {
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+
+  z-index: 3;
+
+  font-size: 9px;
+
+  letter-spacing: 0.16em;
+
+  color:
+    rgba(6, 76, 63, 0.38);
+}
+
+
+/* =========================================================
+   COMPANY LOGO
+========================================================= */
+
+.partner-logo {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  height: 105px;
+
+  padding: 10px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+
+.partner-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 220px;
+  max-height: 80px;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s ease;
+}
+
+
+.partner-card:hover .partner-logo img {
+  transform: scale(1.07);
+}
+
+
+/* =========================================================
+   COMPANY NAME BELOW LOGO
+========================================================= */
+
+.partner-card p {
+  margin: 18px 0 0;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.08em;
+
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   ORANGE HOVER LINE
+========================================================= */
+
+.partner-line {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--orange);
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+.partner-card:hover .partner-line {
+  transform: scaleX(1);
+}
+
+
+/* =========================================================
+   CENTER LAST ROW
+========================================================= */
+
+.partner-card:nth-child(5) {
+  grid-column: 1 / 2;
+}
+
+
+.partner-card:nth-child(7) {
+  grid-column: 3 / 4;
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.partners-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  max-width: 1400px;
+
+  margin: 75px auto 0;
+
+  background: var(--green);
+
+  border-radius: 4px;
+
+  overflow: hidden;
+}
+
+
+.partner-stat {
+  position: relative;
+
+  min-height: 260px;
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  color: #f3f0e7;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.16);
+
+  overflow: hidden;
+}
+
+
+.partner-stat:last-child {
+  border-right: 0;
+}
+
+
+/* BACKGROUND GLOW */
+
+.partner-stat::before {
+  content: "";
+
+  position: absolute;
+
+  width: 230px;
+  height: 230px;
+
+  right: -130px;
+  top: -130px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(224, 112, 42, 0.13);
+
+  transition:
+    transform 0.6s ease;
+
+  transform: scale(0.7);
+}
+
+
+.partner-stat:hover::before {
+  transform: scale(1.5);
+}
+
+
+/* INDEX */
+
+.partner-stat-index {
+  position: relative;
+
+  z-index: 2;
+
+  font-size: 9px;
+
+  letter-spacing: 0.18em;
+
+  color:
+    rgba(243, 240, 231, 0.45);
+}
+
+
+/* NUMBER */
+
+.partner-stat-number {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.partner-stat-number strong {
+  display: block;
+
+  font-size:
+    clamp(75px, 7vw, 120px);
+
+  line-height: 0.75;
+
+  letter-spacing: -0.07em;
+
+  font-weight: 500;
+
+  color: #f3f0e7;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
+}
+
+
+.partner-stat:hover .partner-stat-number strong {
+  transform: translateY(-5px);
+
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   STAT TEXT
+========================================================= */
+
+.partner-stat-copy {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.partner-stat-copy>span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  color: var(--orange);
+}
+
+
+.partner-stat-copy p {
+  max-width: 270px;
+
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.55;
+
+  color:
+    rgba(243, 240, 231, 0.58);
+}
+
+
+/* =========================================================
+   BOTTOM MESSAGE
+========================================================= */
+
+.partners-bottom {
+  display: flex;
+
+  align-items: center;
+
+  gap: 30px;
+
+  max-width: 1100px;
+
+  margin: 60px auto 0;
+}
+
+
+.partners-bottom>span {
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    rgba(6, 76, 63, 0.18);
+}
+
+
+.partners-bottom p {
+  margin: 0;
+
+  font-size:
+    clamp(17px, 1.7vw, 23px);
+
+  color: var(--green);
+
+  white-space: nowrap;
+}
+
+
+.partners-bottom em {
+  color: var(--orange);
+
+  font-style: normal;
+}
+
+
+/* =========================================================
+   REVEAL ANIMATION
+========================================================= */
+
+.partners-reveal {
+  opacity: 0;
+
+  transform: translateY(30px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+.partners-reveal.partner-visible {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .partners-section {
+    padding-top: 85px;
+  }
+
+
+  .partners-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+
+  .partner-card:nth-child(5),
+  .partner-card:nth-child(7) {
+    grid-column: auto;
+  }
+
+
+  .partner-card:last-child {
+    grid-column: 1 / -1;
+
+    max-width: 50%;
+
+    width: calc(50% - 6px);
+
+    justify-self: center;
+  }
+
+
+  /* LOGOS */
+
+  .partner-logo {
+    height: 100px;
+
+    padding: 10px 20px;
+  }
+
+
+  .partner-logo img {
+    max-width: 200px;
+    max-height: 75px;
+  }
+
+
+  /* STATS */
+
+  .partners-stats {
+    grid-template-columns: 1fr;
+  }
+
+
+  .partner-stat {
+    min-height: 220px;
+
+    border-right: 0;
+
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.15);
+  }
+
+
+  .partner-stat:last-child {
+    border-bottom: 0;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .partners-section {
+    padding:
+      70px 18px 60px;
+  }
+
+
+  .partners-bg-word {
+    top: 130px;
+
+    font-size: 150px;
+  }
+
+
+  .partners-label {
+    margin-bottom: 22px;
+
+    font-size: 9px;
+  }
+
+
+  .partners-heading {
+    margin-bottom: 45px;
+  }
+
+
+  .partners-heading h2 {
+    font-size:
+      clamp(43px, 13vw, 59px);
+
+    line-height: 0.96;
+  }
+
+
+  .partners-heading p {
+    margin-top: 23px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+  }
+
+
+  /* TWO CARDS PER ROW */
+
+  .partners-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+
+  .partner-card {
+    min-height: 155px;
+
+    padding:
+      22px 10px 18px;
+  }
+
+
+  .partner-card:last-child {
+    grid-column: 1 / -1;
+
+    width: calc(50% - 4px);
+
+    max-width: none;
+  }
+
+
+  .partner-number {
+    top: 12px;
+    left: 12px;
+
+    font-size: 7px;
+  }
+
+
+  /* MOBILE LOGOS */
+
+  .partner-logo {
+    height: 75px;
+
+    padding: 8px 10px;
+  }
+
+
+  .partner-logo img {
+    max-width: 135px;
+    max-height: 58px;
+  }
+
+
+  .partner-card p {
+    margin-top: 12px;
+
+    font-size: 8px;
+
+    line-height: 1.35;
+  }
+
+
+  /* STATS */
+
+  .partners-stats {
+    margin-top: 50px;
+
+    border-radius: 3px;
+  }
+
+
+  .partner-stat {
+    min-height: 230px;
+
+    padding:
+      30px 25px;
+  }
+
+
+  .partner-stat-number strong {
+    font-size:
+      clamp(80px, 25vw, 110px);
+  }
+
+
+  .partner-stat-copy p {
+    font-size: 11px;
+  }
+
+
+  /* BOTTOM */
+
+  .partners-bottom {
+    gap: 13px;
+
+    margin-top: 45px;
+  }
+
+
+  .partners-bottom p {
+    white-space: normal;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    line-height: 1.4;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .partners-reveal {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+  }
+
+}
+
+/* =========================================================
+   PRODUCT DETAIL MODAL
+========================================================= */
+
+.catalogue-card {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PRODUCT DETAIL MODAL — FINAL COMPACT VERSION
+========================================================= */
+
+
+/* =========================================================
+   PRODUCT DETAIL MODAL — COMPLETE RESPONSIVE VERSION
+========================================================= */
+
+.product-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+.product-modal.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* =========================================================
+   BACKDROP
+========================================================= */
+
+.product-modal-backdrop {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(3, 35, 29, 0.82);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* =========================================================
+
+html,body{overflow-x:hidden;}
