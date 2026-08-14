@@ -1,4 +1,3 @@
-
 /* =========================================================
    HOME — CUSTOMER REVIEW SLIDER
 ========================================================= */
@@ -67,23 +66,68 @@
 .home-reviews-link {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--green);
+    justify-content: space-between;
+
+    gap: 18px;
+
+    min-width: 190px;
+    min-height: 50px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    background: var(--green);
+    color: #f3f0e7;
+
     font-size: 10px;
     font-weight: 600;
     letter-spacing: .12em;
+
     text-decoration: none;
     text-transform: uppercase;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
+
 
 .home-reviews-link span {
     font-size: 17px;
-    transition: transform .25s ease;
+    color: #e4a400;
+
+    transition:
+        transform .25s ease,
+        color .25s ease;
 }
 
+
+.home-reviews-link:hover {
+    background: var(--green-dark, #052f26);
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(6, 76, 63, .18);
+}
+
+
 .home-reviews-link:hover span {
+    color: #ffffff;
+
     transform: translate(4px, -3px);
 }
+
+
+/* =========================================================
+   REVIEW SLIDER
+========================================================= */
 
 .home-reviews-slider {
     width: 100%;
@@ -97,71 +141,148 @@
     transition: transform .65s cubic-bezier(.22, 1, .36, 1);
 }
 
+
+/* =========================================================
+   REVIEW CARD
+========================================================= */
+
 .home-review-card {
     flex: 0 0 calc((100% - 44px) / 3);
     min-width: 0;
+
     background: #fffdf8;
+
     border: 1px solid rgba(6, 76, 63, .14);
+
+    overflow: hidden;
 }
+
+
+/* =========================================================
+   REVIEW IMAGE
+   Show the COMPLETE screenshot instead of cropping it.
+========================================================= */
 
 .home-review-image-wrap {
     width: 100%;
-    height: 310px;
+
+    /*
+       Allow the screenshot to keep its natural proportions.
+       This prevents Google review screenshots from being
+       cropped at the top or bottom.
+    */
+    min-height: 310px;
+
     overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: #e6e2d8;
 }
 
+
+/*
+   IMPORTANT:
+   contain = entire screenshot remains visible.
+   center = screenshot stays centered inside the card.
+*/
+
 .home-review-image-wrap img {
     display: block;
+
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 420px;
+
+    object-fit: contain;
+    object-position: center center;
+
+    background: #e6e2d8;
+
     transition: transform .5s ease;
 }
 
+
+/*
+   Keep the screenshot stable.
+   Do not zoom it because zooming can crop
+   the review text and customer details.
+*/
+
 .home-review-card:hover .home-review-image-wrap img {
-    transform: scale(1.025);
+    transform: none;
 }
+
+
+/* =========================================================
+   REVIEW CARD INFORMATION
+========================================================= */
 
 .home-review-card-info {
     min-height: 76px;
+
     padding: 17px 20px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 18px;
+
     border-top: 1px solid rgba(6, 76, 63, .12);
 }
 
 .home-review-card-info h3 {
     margin: 0 0 5px;
+
     color: var(--green);
+
     font-size: 15px;
     font-weight: 500;
 }
 
 .home-review-card-info span {
     color: rgba(6, 76, 63, .52);
+
     font-size: 8px;
     font-weight: 600;
+
     letter-spacing: .14em;
+
     text-transform: uppercase;
 }
 
 .home-review-card-info strong {
     flex: 0 0 auto;
+
     color: #e4a400;
+
     font-size: 12px;
+
     letter-spacing: 1px;
 }
+
+
+/* =========================================================
+   REVIEW CONTROLS
+========================================================= */
 
 .home-reviews-controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     margin-top: 27px;
 }
+
+
+/* =========================================================
+   REVIEW DOTS
+========================================================= */
 
 .home-reviews-dots {
     display: flex;
@@ -172,19 +293,33 @@
 .home-review-dot {
     width: 7px;
     height: 7px;
+
     padding: 0;
+
     border: 0;
     border-radius: 50%;
+
     background: rgba(6, 76, 63, .25);
+
     cursor: pointer;
-    transition: width .25s ease, background .25s ease;
+
+    transition:
+        width .25s ease,
+        background .25s ease;
 }
 
 .home-review-dot.active {
     width: 23px;
+
     border-radius: 10px;
+
     background: var(--green);
 }
+
+
+/* =========================================================
+   REVIEW ARROWS
+========================================================= */
 
 .home-reviews-arrows {
     display: flex;
@@ -194,30 +329,45 @@
 .home-reviews-arrows button {
     width: 45px;
     height: 45px;
+
     border: 1px solid rgba(6, 76, 63, .28);
     border-radius: 50%;
+
     background: transparent;
     color: var(--green);
+
     font-size: 17px;
+
     cursor: pointer;
-    transition: background .25s ease, color .25s ease, transform .25s ease;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
 }
 
 .home-reviews-arrows button:hover {
     background: var(--green);
     color: #f3f0e7;
+
     transform: translateY(-2px);
 }
 
 
-/* FAQ: the desktop answer panel should not duplicate the first
-   question on smaller screens. The questions become the mobile
-   accordion by themselves. */
+/* =========================================================
+   FAQ
+   The desktop answer panel should not duplicate the first
+   question on smaller screens.
+========================================================= */
 
 @media (max-width: 1000px) {
+
     .faq-left .faq-display {
         display: none;
     }
+
+
+    /* Reviews heading */
 
     .home-reviews-head {
         grid-template-columns: 1fr;
@@ -229,52 +379,163 @@
         max-width: 620px;
     }
 
+
+    /* Two review cards */
+
     .home-review-card {
         flex-basis: calc((100% - 22px) / 2);
     }
+
+
+    /* Review screenshot */
+
+    .home-review-image-wrap {
+        min-height: 300px;
+    }
+
+    .home-review-image-wrap img {
+        width: 100%;
+        height: auto;
+        max-height: 420px;
+
+        object-fit: contain;
+        object-position: center center;
+    }
 }
 
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 650px) {
+
     .home-reviews-section {
         padding: 80px 18px 65px;
     }
+
 
     .home-reviews-head {
         margin-bottom: 35px;
         padding-bottom: 24px;
     }
 
+
     .home-reviews-head h2 {
         font-size: 43px;
     }
+
 
     .home-reviews-head-copy p {
         font-size: 14px;
     }
 
+
+    /*
+       One review card at a time on mobile.
+    */
+
     .home-review-card {
         flex-basis: 100%;
     }
 
+
+    /*
+       IMPORTANT:
+       Do not force the screenshot into a fixed-height
+       cropped box.
+    */
+
     .home-review-image-wrap {
-        height: 290px;
+        width: 100%;
+        height: auto;
+
+        min-height: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+
+        background: #e6e2d8;
     }
+
+
+    /*
+       The complete Google review screenshot
+       will remain visible.
+    */
+
+    .home-review-image-wrap img {
+        display: block;
+
+        width: 100%;
+        height: auto;
+
+        max-width: 100%;
+        max-height: none;
+
+        object-fit: contain;
+        object-position: center center;
+
+        transform: none;
+    }
+
+
+    /*
+       Disable zoom on mobile.
+    */
+
+    .home-review-card:hover .home-review-image-wrap img {
+        transform: none;
+    }
+
 
     .home-review-card-info {
         padding: 16px;
     }
 
+
     .home-reviews-controls {
         margin-top: 20px;
     }
+
+
+    .home-reviews-arrows button {
+        width: 42px;
+        height: 42px;
+    }
+
 }
 
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
 @media (max-width: 400px) {
+
     .home-reviews-head h2 {
         font-size: 38px;
     }
 
+
     .home-review-image-wrap {
-        height: 260px;
+        height: auto;
+        min-height: 0;
     }
+
+
+    .home-review-image-wrap img {
+        width: 100%;
+        height: auto;
+
+        max-width: 100%;
+        max-height: none;
+
+        object-fit: contain;
+        object-position: center center;
+    }
+
 }

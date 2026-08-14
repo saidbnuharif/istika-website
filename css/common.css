@@ -347,23 +347,46 @@ img {
 }
 
 .simple-link {
-  width: max-content;
-  max-width: 100%;
+  min-width: 275px;
+  min-height: 62px;
 
-  padding-bottom: 7px;
+  padding: 0 27px;
 
-  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
 
   display: flex;
   align-items: center;
+  justify-content: space-between;
 
-  gap: 15px;
+  gap: 25px;
 
   font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.simple-link:hover {
+  background: var(--green);
+  color: white;
+
+  transform: translateY(-3px);
 }
 
 .simple-link span {
   color: var(--orange);
+  font-size: 21px;
+}
+
+.simple-link:hover span {
+  color: white;
 }
 
 .hero-image {

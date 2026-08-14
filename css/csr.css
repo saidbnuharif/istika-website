@@ -1,4 +1,3 @@
-
 /* =========================================================
    CSR GLOBAL
 ========================================================= */
@@ -1078,6 +1077,10 @@
 }
 
 .csr-notice-warning {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   max-width: 900px;
 
   display: grid;
@@ -1093,6 +1096,10 @@
   background: rgba(223, 99, 55, 0.08);
 }
 
+/* =========================================================
+   CSR — WARNING MESSAGE
+========================================================= */
+
 .csr-notice-icon {
   width: 42px;
   height: 42px;
@@ -1104,25 +1111,45 @@
   border-radius: 50%;
 
   background: #df6337;
-
   color: #ffffff;
 
   font-size: 17px;
   font-weight: 700;
+
+  flex-shrink: 0;
 }
+
+
+/* Main warning message */
 
 .csr-notice-warning p {
   margin: 0;
 
+  padding: 18px 20px;
+
+  border: 1px solid rgba(223, 99, 55, 0.45);
+  border-left: 5px solid #df6337;
+
+  border-radius: 7px;
+
+  background: rgba(223, 99, 55, 0.10);
+
   font-size: 14px;
   line-height: 1.75;
 
-  color: rgba(243, 240, 231, 0.82);
+  color: rgba(243, 240, 231, 0.90);
 }
+
+
+/* Highlight the critical warning */
 
 .csr-notice-warning strong {
   color: #ffffff;
+  font-weight: 800;
 }
+
+
+/* Supporting text */
 
 .csr-notice-small {
   max-width: 700px;
@@ -1858,59 +1885,98 @@
   }
 
 
-  /* NOTICE */
+  /* =========================================================
+   CSR NOTICE — MOBILE
+========================================================= */
 
-  .csr-notice {
-    padding:
-      75px 18px 80px;
-  }
+  @media (max-width: 650px) {
 
-  .csr-notice-inner {
-    grid-template-columns: 1fr;
+    /* NOTICE */
 
-    gap: 35px;
-  }
+    .csr-notice {
+      padding: 75px 18px 80px;
+    }
 
-  .csr-notice-number {
-    width: 62px;
-    height: 62px;
 
-    font-size: 20px;
-  }
+    .csr-notice-inner {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
 
-  .csr-notice-content h2 {
-    font-size: clamp(52px, 15vw, 72px);
-  }
 
-  .csr-notice-lead {
-    margin-top: 28px;
+    .csr-notice-number {
+      width: 62px;
+      height: 62px;
 
-    font-size: 20px;
-  }
+      font-size: 20px;
+    }
 
-  .csr-notice-warning {
-    grid-template-columns: 38px minmax(0, 1fr);
 
-    gap: 15px;
+    .csr-notice-content h2 {
+      font-size: clamp(52px, 15vw, 72px);
+    }
 
-    padding: 20px 17px;
-  }
 
-  .csr-notice-icon {
-    width: 36px;
-    height: 36px;
-  }
+    .csr-notice-lead {
+      margin-top: 28px;
+      font-size: 20px;
+    }
 
-  .csr-notice-warning p {
-    font-size: 12px;
-    line-height: 1.65;
-  }
 
-  .csr-notice-small {
-    margin:
-      20px 0 0;
+    /* WARNING BOX */
 
-    font-size: 10px;
+    .csr-notice-warning {
+      grid-template-columns: 38px minmax(0, 1fr);
+
+      gap: 15px;
+
+      padding: 18px 14px;
+
+      border: 1px solid rgba(223, 99, 55, 0.45);
+      border-left: 4px solid #df6337;
+
+      border-radius: 7px;
+
+      background: rgba(223, 99, 55, 0.10);
+    }
+
+
+    .csr-notice-icon {
+      width: 36px;
+      height: 36px;
+
+      font-size: 15px;
+    }
+
+
+    .csr-notice-warning p {
+      margin: 0;
+
+      padding: 0;
+
+      border: 0;
+
+      background: transparent;
+
+      font-size: 12px;
+      line-height: 1.65;
+
+      color: rgba(243, 240, 231, 0.90);
+    }
+
+
+    .csr-notice-warning strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+
+    .csr-notice-small {
+      margin: 20px 0 0;
+
+      font-size: 10px;
+    }
+
   }
 
 
@@ -2041,9 +2107,27 @@
 }
 
 /* JS-enhanced reveal: content remains visible if JS is unavailable. */
-html.js .csr-reveal { opacity:0; transform:translateY(32px); }
-html.js .csr-reveal.csr-visible { opacity:1; transform:translateY(0); }
-html.js .csr-image-reveal { opacity:0; transform:translateY(35px) scale(.985); }
-html.js .csr-image-reveal.csr-visible { opacity:1; transform:translateY(0) scale(1); }
+html.js .csr-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+}
 
-html,body{overflow-x:hidden;}
+html.js .csr-reveal.csr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js .csr-image-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(.985);
+}
+
+html.js .csr-image-reveal.csr-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
