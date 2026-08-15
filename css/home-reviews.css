@@ -431,71 +431,83 @@
     }
 
 
-    /*
-       One review card at a time on mobile.
-    */
+    /* ONE REVIEW CARD AT A TIME */
 
     .home-review-card {
-        flex-basis: 100%;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
     }
 
 
-    /*
+    /* =====================================================
+       REVIEW SCREENSHOT
        IMPORTANT:
-       Do not force the screenshot into a fixed-height
-       cropped box.
-    */
+       No fixed height.
+       No cropping.
+       Full screenshot stays visible.
+    ===================================================== */
 
     .home-review-image-wrap {
-        width: 100%;
-        height: auto;
+        width: 100% !important;
 
-        min-height: 0;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: block !important;
 
-        overflow: hidden;
+        overflow: visible !important;
+
+        background: #e6e2d8;
+
+        box-sizing: border-box;
+    }
+
+
+    .home-review-image-wrap img {
+        display: block !important;
+
+        width: 100% !important;
+        height: auto !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
+
+        max-width: 100% !important;
+        max-height: none !important;
+
+        margin: 0 auto !important;
+
+        object-fit: contain !important;
+        object-position: center center !important;
+
+        transform: none !important;
 
         background: #e6e2d8;
     }
 
 
-    /*
-       The complete Google review screenshot
-       will remain visible.
-    */
-
-    .home-review-image-wrap img {
-        display: block;
-
-        width: 100%;
-        height: auto;
-
-        max-width: 100%;
-        max-height: none;
-
-        object-fit: contain;
-        object-position: center center;
-
-        transform: none;
-    }
-
-
-    /*
-       Disable zoom on mobile.
-    */
+    /* Disable hover zoom */
 
     .home-review-card:hover .home-review-image-wrap img {
-        transform: none;
+        transform: none !important;
     }
 
+
+    /* REVIEW INFORMATION */
 
     .home-review-card-info {
+        min-height: 76px;
+
         padding: 16px;
+
+        box-sizing: border-box;
     }
 
+
+    /* CONTROLS */
 
     .home-reviews-controls {
         margin-top: 20px;
@@ -521,21 +533,34 @@
     }
 
 
+    .home-review-card {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+    }
+
+
     .home-review-image-wrap {
-        height: auto;
-        min-height: 0;
+        width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        overflow: visible !important;
     }
 
 
     .home-review-image-wrap img {
-        width: 100%;
-        height: auto;
+        width: 100% !important;
+        height: auto !important;
 
-        max-width: 100%;
-        max-height: none;
+        max-width: 100% !important;
+        max-height: none !important;
 
-        object-fit: contain;
-        object-position: center center;
+        object-fit: contain !important;
+        object-position: center center !important;
+
+        transform: none !important;
     }
 
 }
