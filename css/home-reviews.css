@@ -405,7 +405,7 @@
 
 
 /* =========================================================
-   MOBILE
+   MOBILE — CUSTOMER REVIEWS
 ========================================================= */
 
 @media (max-width: 650px) {
@@ -431,22 +431,30 @@
     }
 
 
-    /* ONE REVIEW CARD AT A TIME */
+    /* =====================================================
+       ONE REVIEW CARD AT A TIME
+    ===================================================== */
 
     .home-review-card {
         flex: 0 0 100% !important;
         width: 100% !important;
+
         min-width: 0 !important;
+        min-height: 0 !important;
+
+        height: auto !important;
+        max-height: none !important;
+
+        aspect-ratio: auto !important;
+
         box-sizing: border-box;
     }
 
 
     /* =====================================================
        REVIEW SCREENSHOT
-       IMPORTANT:
-       No fixed height.
-       No cropping.
-       Full screenshot stays visible.
+       Show the COMPLETE screenshot.
+       Do NOT crop it.
     ===================================================== */
 
     .home-review-image-wrap {
@@ -456,11 +464,11 @@
         min-height: 0 !important;
         max-height: none !important;
 
+        aspect-ratio: auto !important;
+
         display: block !important;
 
         overflow: visible !important;
-
-        background: #e6e2d8;
 
         box-sizing: border-box;
     }
@@ -478,28 +486,34 @@
         max-width: 100% !important;
         max-height: none !important;
 
-        margin: 0 auto !important;
+        aspect-ratio: auto !important;
 
         object-fit: contain !important;
         object-position: center center !important;
 
-        transform: none !important;
+        margin: 0 auto !important;
 
-        background: #e6e2d8;
+        transform: none !important;
     }
 
 
-    /* Disable hover zoom */
+    /* =====================================================
+       DISABLE HOVER ZOOM ON MOBILE
+    ===================================================== */
 
     .home-review-card:hover .home-review-image-wrap img {
         transform: none !important;
     }
 
 
-    /* REVIEW INFORMATION */
+    /* =====================================================
+       REVIEW INFORMATION
+    ===================================================== */
 
     .home-review-card-info {
         min-height: 76px;
+
+        height: auto !important;
 
         padding: 16px;
 
@@ -507,7 +521,9 @@
     }
 
 
-    /* CONTROLS */
+    /* =====================================================
+       SLIDER CONTROLS
+    ===================================================== */
 
     .home-reviews-controls {
         margin-top: 20px;
@@ -523,7 +539,7 @@
 
 
 /* =========================================================
-   SMALL MOBILE
+   SMALL MOBILE — 400px AND BELOW
 ========================================================= */
 
 @media (max-width: 400px) {
@@ -536,6 +552,12 @@
     .home-review-card {
         flex: 0 0 100% !important;
         width: 100% !important;
+
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        aspect-ratio: auto !important;
     }
 
 
@@ -546,21 +568,42 @@
         min-height: 0 !important;
         max-height: none !important;
 
+        aspect-ratio: auto !important;
+
+        display: block !important;
+
         overflow: visible !important;
     }
 
 
     .home-review-image-wrap img {
+        display: block !important;
+
         width: 100% !important;
         height: auto !important;
+
+        min-width: 0 !important;
+        min-height: 0 !important;
 
         max-width: 100% !important;
         max-height: none !important;
 
+        aspect-ratio: auto !important;
+
         object-fit: contain !important;
         object-position: center center !important;
 
+        margin: 0 auto !important;
+
         transform: none !important;
+    }
+
+
+    .home-review-card-info {
+        height: auto !important;
+        min-height: 76px;
+
+        padding: 16px;
     }
 
 }
